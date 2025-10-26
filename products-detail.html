@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Elegance</title>
+    <link rel="stylesheet" href="cssstyle.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">Elegance</a>
+               <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="cart.html" class="nav-link cart-icon">Cart (<span id="cart-count">0</span>)</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-content">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="" alt="">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1 id="product-title"></h1>
+                    <p class="product-price" id="product-price"></p>
+                    <p class="product-description" id="product-description"></p>
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label for="size">Size:</label>
+                            <select id="size">
+                                <option value="xs">XS</option>
+                                <option value="s">S</option>
+                                <option value="m">M</option>
+                                <option value="l">L</option>
+                                <option value="xl">XL</option>
+                            </select>
+                        </div>
+                        <div class="quantity-selector">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" value="1" min="1">
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" id="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="related-products">
+        <div class="container">
+            <h2>You May Also Like</h2>
+            <div class="products-grid" id="related-products">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elegance</h3>
+                    <p>Your destination for modern women's fashion</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                   <ul>
+                        <li><a href="shipping-info.html">Shipping Info</a></li>
+                        <li><a href="returns.html">Returns</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Elegance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="jsmain.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const cartCount = document.getElementById('cart-count');
+    
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    }));
+    
+    const products = [
+        {
+            id: 1,
+            name: "Floral Summer Dress",
+            price: 49.99,
+            image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+            category: "dresses"
+        },
+        {
+            id: 2,
+            name: "Classic White Blouse",
+            price: 34.99,
+            image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=400",
+            category: "tops"
+        },
+        {
+            id: 3,
+            name: "High-Waisted Jeans",
+            price: 59.99,
+            image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 4,
+            name: "Leather Crossbody Bag",
+            price: 79.99,
+            image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400",
+            category: "accessories"
+        },
+        {
+            id: 5,
+            name: "Elegant Evening Gown",
+            price: 129.99,
+            image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400",
+            category: "dresses"
+        },
+        {
+            id: 6,
+            name: "Casual T-Shirt",
+            price: 24.99,
+            image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+            category: "tops"
+        },
+        {
+            id: 7,
+            name: "Silk Scarf",
+            price: 29.99,
+            image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
+            category: "accessories"
+        },
+        {
+            id: 8,
+            name: "Denim Jacket",
+            price: 69.99,
+            image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400",
+            category: "tops"
+        },
+        {
+            id: 9,
+            name: "A-line Skirt",
+            price: 39.99,
+            image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 10,
+            name: "Knit Sweater",
+            price: 45.99,
+            image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400",
+            category: "tops"
+        },
+        {
+            id: 11,
+            name: "Maxi Dress",
+            price: 54.99,
+            image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+            category: "dresses"
+        },
+        {
+            id: 12,
+            name: "Statement Necklace",
+            price: 39.99,
+            image: "https://images.unsplash.com/photo-1506634572416-48cdfe530110?w=400",
+            category: "accessories"
+        },
+        {
+            id: 13,
+            name: "Linen Pants",
+            price: 49.99,
+            image: "https://images.unsplash.com/photo-1506629905607-e48b0e67d879?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 14,
+            name: "Button-Down Shirt",
+            price: 42.99,
+            image: "https://images.unsplash.com/photo-1582142306909-195724d1a6ee?w=400",
+            category: "tops"
+        },
+        {
+            id: 15,
+            name: "Cocktail Dress",
+            price: 89.99,
+            image: "https://images.unsplash.com/photo-1566479179816-d53e00f4b6e9?w=400",
+            category: "dresses"
+        },
+        {
+            id: 16,
+            name: "Wide-Brim Hat",
+            price: 34.99,
+            image: "https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=400",
+            category: "accessories"
+        },
+        {
+            id: 17,
+            name: "Culottes",
+            price: 52.99,
+            image: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 18,
+            name: "Turtleneck Sweater",
+            price: 48.99,
+            image: "https://images.unsplash.com/photo-1574197634770-7dd6d836d8f8?w=400",
+            category: "tops"
+        },
+        {
+            id: 19,
+            name: "Wrap Dress",
+            price: 64.99,
+            image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400",
+            category: "dresses"
+        },
+        {
+            id: 20,
+            name: "Designer Handbag",
+            price: 199.99,
+            image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400",
+            category: "accessories"
+        },
+        {
+            id: 21,
+            name: "Tailored Trousers",
+            price: 67.99,
+            image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 22,
+            name: "Off-Shoulder Top",
+            price: 36.99,
+            image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400",
+            category: "tops"
+        },
+        {
+            id: 23,
+            name: "Summer Sundress",
+            price: 44.99,
+            image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+            category: "dresses"
+        },
+        {
+            id: 24,
+            name: "Gold Hoop Earrings",
+            price: 24.99,
+            image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400",
+            category: "accessories"
+        },
+        {
+            id: 25,
+            name: "Leather Leggings",
+            price: 79.99,
+            image: "https://images.unsplash.com/photo-1506629905607-e48b0e67d879?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 26,
+            name: "Cashmere Cardigan",
+            price: 89.99,
+            image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400",
+            category: "tops"
+        },
+        {
+            id: 27,
+            name: "Bodycon Dress",
+            price: 54.99,
+            image: "https://images.unsplash.com/photo-1566479179816-d53e00f4b6e9?w=400",
+            category: "dresses"
+        },
+        {
+            id: 28,
+            name: "Silk Hair Scrunchie",
+            price: 12.99,
+            image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
+            category: "accessories"
+        },
+        {
+            id: 29,
+            name: "Pleated Skirt",
+            price: 47.99,
+            image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 30,
+            name: "Blazer",
+            price: 89.99,
+            image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400",
+            category: "tops"
+        },
+        {
+            id: 31,
+            name: "Bohemian Maxi Dress",
+            price: 69.99,
+            image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+            category: "dresses"
+        },
+        {
+            id: 32,
+            name: "Leather Belt",
+            price: 29.99,
+            image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
+            category: "accessories"
+        },
+        {
+            id: 33,
+            name: "Cargo Pants",
+            price: 55.99,
+            image: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 34,
+            name: "Crop Top",
+            price: 28.99,
+            image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400",
+            category: "tops"
+        },
+        {
+            id: 35,
+            name: "Shift Dress",
+            price: 49.99,
+            image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400",
+            category: "dresses"
+        },
+        {
+            id: 36,
+            name: "Sunglasses",
+            price: 39.99,
+            image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400",
+            category: "accessories"
+        },
+        {
+            id: 37,
+            name: "Wide-Leg Pants",
+            price: 62.99,
+            image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 38,
+            name: "Tank Top",
+            price: 22.99,
+            image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+            category: "tops"
+        },
+        {
+            id: 39,
+            name: "Midi Dress",
+            price: 59.99,
+            image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400",
+            category: "dresses"
+        },
+        {
+            id: 40,
+            name: "Pearl Bracelet",
+            price: 34.99,
+            image: "https://images.unsplash.com/photo-1506634572416-48cdfe530110?w=400",
+            category: "accessories"
+        },
+        {
+            id: 41,
+            name: "Shorts",
+            price: 35.99,
+            image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 42,
+            name: "Hoodie",
+            price: 45.99,
+            image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",
+            category: "tops"
+        },
+        {
+            id: 43,
+            name: "Jumpsuit",
+            price: 74.99,
+            image: "https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=400",
+            category: "dresses"
+        },
+        {
+            id: 44,
+            name: "Clutch Bag",
+            price: 49.99,
+            image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400",
+            category: "accessories"
+        },
+        {
+            id: 45,
+            name: "Pencil Skirt",
+            price: 42.99,
+            image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 46,
+            name: "Flannel Shirt",
+            price: 38.99,
+            image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400",
+            category: "tops"
+        },
+        {
+            id: 47,
+            name: "Party Dress",
+            price: 89.99,
+            image: "https://images.unsplash.com/photo-1566479179816-d53e00f4b6e9?w=400",
+            category: "dresses"
+        },
+        {
+            id: 48,
+            name: "Scarf Set",
+            price: 27.99,
+            image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
+            category: "accessories"
+        },
+        {
+            id: 49,
+            name: "Palazzo Pants",
+            price: 58.99,
+            image: "https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=400",
+            category: "bottoms"
+        },
+        {
+            id: 50,
+            name: "Bodysuit",
+            price: 32.99,
+            image: "https://images.unsplash.com/photo-1582142306909-195724d1a6ee?w=400",
+            category: "tops"
+        },
+        {
+            id: 51,
+            name: "Casual Day Dress",
+            price: 44.99,
+            image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+            category: "dresses"
+        },
+        {
+            id: 52,
+            name: "Statement Ring",
+            price: 19.99,
+            image: "https://images.unsplash.com/photo-1506634572416-48cdfe530110?w=400",
+            category: "accessories"
+        }
+    ];
+    
+    const productsContainer = document.getElementById('all-products');
+    const categoryFilter = document.getElementById('category-filter');
+    const sortBy = document.getElementById('sort-by');
+    
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+    }
+    
+    function renderProducts(productsToRender) {
+        productsContainer.innerHTML = productsToRender.map(product => `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    function filterAndSortProducts() {
+        let filteredProducts = [...products];
+        
+        const category = categoryFilter.value;
+        if (category !== 'all') {
+            filteredProducts = filteredProducts.filter(product => product.category === category);
+        }
+        
+        const sortValue = sortBy.value;
+        switch (sortValue) {
+            case 'price-low':
+                filteredProducts.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-high':
+                filteredProducts.sort((a, b) => b.price - a.price);
+                break;
+            case 'name':
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+        }
+        
+        renderProducts(filteredProducts);
+    }
+    
+    window.addToCart = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: 1
+            });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        
+        alert('Product added to cart!');
+    };
+    
+    categoryFilter.addEventListener('change', filterAndSortProducts);
+    sortBy.addEventListener('change', filterAndSortProducts);
+    
+    renderProducts(products);
+    updateCartCount();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Elegance</title>
+    <link rel="stylesheet" href="cssstyle.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">Elegance</a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="cart.html" class="nav-link cart-icon">Cart (<span id="cart-count">0</span>)</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="checkout-page">
+        <div class="container">
+            <h1>Checkout</h1>
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <h2>Shipping Information</h2>
+                    <form id="shipping-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">ZIP Code</label>
+                                <input type="text" id="zip" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" required>
+                                <option value="">Select Country</option>
+                                <option value="us">United States</option>
+                                <option value="ca">Canada</option>
+                                <option value="uk">United Kingdom</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <h2>Payment Information</h2>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvc">CVC</label>
+                                <input type="text" id="cvc" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="order-items" id="order-items">
+                    </div>
+                    <div class="order-totals">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="order-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="order-shipping">$5.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="order-total">$5.00</span>
+                        </div>
+                    </div>
+                    <button class="place-order-btn" id="place-order">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- In the checkout.html file, replace the payment form section with this code -->
+
+<section class="checkout-page">
+    <div class="container">
+        <h1>Checkout</h1>
+        <div class="checkout-content">
+            <div class="checkout-form">
+                <h2>Shipping Information</h2>
+                <form id="shipping-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="us">United States</option>
+                            <option value="ca">Canada</option>
+                            <option value="uk">United Kingdom</option>
+                        </select>
+                    </div>
+                </form>
+
+                <h2>Payment Information</h2>
+                <div class="payment-methods">
+                    <div class="payment-method active" data-method="visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" width="60">
+                        <span>Visa</span>
+                    </div>
+                    <div class="payment-method" data-method="mastercard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" width="60">
+                        <span>Mastercard</span>
+                    </div>
+                    <div class="payment-method" data-method="paypal">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" width="60">
+                        <span>PayPal</span>
+                    </div>
+                </div>
+
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <div class="card-input-container">
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required maxlength="19">
+                            <div class="card-icon" id="card-type-icon">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" id="card-logo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvc">CVC</label>
+                            <input type="text" id="cvc" placeholder="123" required maxlength="4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="save-card">
+                            <input type="checkbox" id="save-card">
+                            <label for="save-card">Save card for future purchases</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Order Summary Section (keep your existing code) -->
+            <div class="order-summary">
+                <!-- Your existing order summary code -->
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elegance</h3>
+                    <p>Your destination for modern women's fashion</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                     <ul>
+                        <li><a href="shipping-info.html">Shipping Info</a></li>
+                        <li><a href="returns.html">Returns</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Elegance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+ <script src="jsmain.js"></script>
+ <script>
+ document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const cartCount = document.getElementById('cart-count');
+    const orderItems = document.getElementById('order-items');
+    const orderSubtotal = document.getElementById('order-subtotal');
+    const orderTotal = document.getElementById('order-total');
+    const placeOrderBtn = document.getElementById('place-order');
+    const paymentMethods = document.querySelectorAll('.payment-method');
+    const cardNumberInput = document.getElementById('card-number');
+    const expiryInput = document.getElementById('expiry');
+    const cvcInput = document.getElementById('cvc');
+    const cardLogo = document.getElementById('card-logo');
+    const cardNameInput = document.getElementById('card-name');
+
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    }));
+
+    // Payment method selection
+    paymentMethods.forEach(method => {
+        method.addEventListener('click', function() {
+            paymentMethods.forEach(m => m.classList.remove('active'));
+            this.classList.add('active');
+            updateCardUI(this.dataset.method);
+        });
+    });
+
+    // Card number formatting and validation
+    cardNumberInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let formattedValue = value.match(/.{1,4}/g)?.join(' ');
+        
+        if (formattedValue) {
+            e.target.value = formattedValue;
+        }
+        
+        detectCardType(value);
+    });
+
+    // Expiry date formatting
+    expiryInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');        
+        if (value.length >= 2) {
+            value = value.substring(0, 2) + '/' + value.substring(2, 4);
+        }        
+        e.target.value = value;
+    });
+
+    // CVC validation
+    cvcInput.addEventListener('input', function(e) {
+        e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    // Auto-fill demo data (REMOVE IN PRODUCTION)
+    function fillDemoData() {
+        // THIS IS FOR DEMONSTRATION ONLY - REMOVE IN REAL WEBSITE
+        if (window.location.href.includes('debug=true')) {
+            cardNumberInput.value = '5501 1921 1510 5387';
+            expiryInput.value = '06/30';
+            cvcInput.value = '686';
+            cardNameInput.value = 'Ahmed Mohamed';
+        }
+    }
+
+    function detectCardType(cardNumber) {
+        const visaPattern = /^4/;
+        const mastercardPattern = /^5[1-5]/;
+        const cleanNumber = cardNumber.replace(/\s/g, '');
+        
+        if (visaPattern.test(cleanNumber)) {
+            cardLogo.src = "https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg";
+            document.querySelector('.payment-method[data-method="visa"]').classList.add('active');
+            document.querySelector('.payment-method[data-method="mastercard"]').classList.remove('active');
+        } else if (mastercardPattern.test(cleanNumber)) {
+            cardLogo.src = "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg";
+            document.querySelector('.payment-method[data-method="mastercard"]').classList.add('active');
+            document.querySelector('.payment-method[data-method="visa"]').classList.remove('active');
+        }
+    }
+
+    function updateCardUI(paymentMethod) {
+        switch(paymentMethod) {
+            case 'visa':
+                cardLogo.src = "https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg";
+                break;
+            case 'mastercard':
+                cardLogo.src = "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg";
+                break;
+            case 'paypal':
+                cardLogo.src = "https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg";
+                break;
+        }
+    }
+
+    function validateCard(cardNumber, expiry, cvc, cardName) {
+        const cleanCardNumber = cardNumber.replace(/\s/g, '');
+        
+        // Basic card validation
+        if (!/^[0-9]{13,19}$/.test(cleanCardNumber)) {
+            return { isValid: false, message: "Invalid card number" };
+        }
+        
+        // Expiry date validation
+        const [month, year] = expiry.split('/');
+        const currentYear = new Date().getFullYear() % 100;
+        const currentMonth = new Date().getMonth() + 1;
+        
+        if (!month || !year || month < 1 || month > 12) {
+            return { isValid: false, message: "Invalid expiry date" };
+        }
+        
+        if (year < currentYear || (year == currentYear && month < currentMonth)) {
+            return { isValid: false, message: "Card has expired" };
+        }
+        
+        // CVC validation
+        if (!/^[0-9]{3,4}$/.test(cvc)) {
+            return { isValid: false, message: "Invalid CVC" };
+        }
+        
+        // Name validation
+        if (!cardName || cardName.trim().length < 3) {
+            return { isValid: false, message: "Please enter name on card" };
+        }
+        
+        return { isValid: true, message: "Card validated successfully" };
+    }
+
+    function processPayment(paymentData) {
+        // IMPORTANT: In real implementation, send to YOUR SERVER, not directly
+        // This is simulation only - never process payments client-side
+        
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                // Simulate payment processing
+                const isSuccess = Math.random() > 0.2; // 80% success rate
+                
+                if (isSuccess) {
+                    resolve({
+                        success: true,
+                        transactionId: 'TXN_' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                        amount: paymentData.amount,
+                        timestamp: new Date().toISOString(),
+                        message: 'Payment processed successfully'
+                    });
+                } else {
+                    reject({
+                        success: false,
+                        error: 'Payment declined by bank',
+                        code: 'DECLINED'
+                    });
+                }
+            }, 3000);
+        });
+    }
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+    }
+
+    function renderOrderSummary() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        if (cart.length === 0) {
+            window.location.href = 'cart.html';
+            return 0;
+        }
+        
+        orderItems.innerHTML = cart.map(item => `
+            <div class="order-item">
+                <span>${item.name} (${item.size}) x${item.quantity}</span>
+                <span>$${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+        `).join('');
+        
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const shipping = 5.00;
+        const total = subtotal + shipping;
+        
+        orderSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+        orderTotal.textContent = `$${total.toFixed(2)}`;
+        
+        return total;
+    }
+
+    placeOrderBtn.addEventListener('click', async function() {
+        const shippingForm = document.getElementById('shipping-form');
+        const paymentForm = document.getElementById('payment-form');
+        const selectedPaymentMethod = document.querySelector('.payment-method.active').dataset.method;
+        
+        if (!shippingForm.checkValidity() || !paymentForm.checkValidity()) {
+            alert('Please fill in all required fields');
+            return;
+        }
+
+        // Validate card
+        const cardValidation = validateCard(
+            cardNumberInput.value,
+            expiryInput.value,
+            cvcInput.value,
+            cardNameInput.value
+        );
+        
+        if (!cardValidation.isValid) {
+            alert(cardValidation.message);
+            return;
+        }
+
+        // Show loading state
+        const originalText = placeOrderBtn.textContent;
+        placeOrderBtn.textContent = 'Processing Payment...';
+        placeOrderBtn.disabled = true;
+
+        try {
+            const totalAmount = renderOrderSummary();
+            const paymentData = {
+                method: selectedPaymentMethod,
+                cardNumber: cardNumberInput.value.replace(/\s/g, ''),
+                expiry: expiryInput.value,
+                cvc: cvcInput.value,
+                name: cardNameInput.value,
+                amount: totalAmount
+            };
+
+            // SECURITY WARNING: In production, send to YOUR SERVER, not process here
+            const paymentResult = await processPayment(paymentData);
+            
+            if (paymentResult.success) {
+                // Clear cart and redirect to success page
+                localStorage.removeItem('cart');
+                alert(`Payment successful! Transaction ID: ${paymentResult.transactionId}`);
+                window.location.href = 'order-success.html';
+            }
+        } catch (error) {
+            alert(`Payment failed: ${error.error}`);
+            placeOrderBtn.textContent = originalText;
+            placeOrderBtn.disabled = false;
+        }
+    });
+
+    // Initialize
+    fillDemoData(); // REMOVE THIS FUNCTION IN PRODUCTION
+    renderOrderSummary();
+    updateCartCount();
+});
+    </script>
+    
+</body>
+</html>
